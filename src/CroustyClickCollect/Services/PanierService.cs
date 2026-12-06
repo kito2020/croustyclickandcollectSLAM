@@ -26,9 +26,15 @@ public static class PanierService
 
     public static void Ajouter(List<LignePanier> panier, LignePanier nouvelle)
     {
-        // S3-03 (sprint 3) : ajouter un article au panier (C2, C3).
-        // Si le panier contient déjà le même produit avec la même sauce, augmenter sa quantité ;
-        // sinon, ajouter la nouvelle ligne à la liste.
+        foreach (LignePanier ligne in panier)
+{
+    if (ligne.ProduitId == nouvelle.ProduitId && ligne.SauceId == nouvelle.SauceId)
+    {
+        ligne.Quantite = ligne.Quantite + nouvelle.Quantite;
+        return;
+    }
+}
+panier.Add(nouvelle);
         foreach (LignePanier ligne in panier)
         {
             if (ligne.ProduitId == nouvelle.ProduitId && ligne.SauceId == nouvelle.SauceId)
