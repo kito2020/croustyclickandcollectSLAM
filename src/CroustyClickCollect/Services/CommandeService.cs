@@ -24,7 +24,7 @@ public class CommandeService
         //   Consigne : renvoyer un code de 4 chiffres tiré au hasard, sous forme de texte.
         //   Indice   : Random.Shared.Next(min, max) donne un nombre au hasard (max exclu).
         //              Attention : le code « 0042 » doit garder ses zéros devant.
-        return "0000";
+        return Random.Shared.Next(0, 10_000).ToString("D4");
     }
 
     /// <summary>
