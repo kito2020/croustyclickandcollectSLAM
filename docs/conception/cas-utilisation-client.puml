@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor Client
+
+rectangle "Crousty Click & Collect" {
+  usecase "Consulter les restaurants" as UC1
+  usecase "Choisir un restaurant" as UC2
+  usecase "Consulter la carte" as UC3
+  usecase "Composer son panier" as UC4
+  usecase "Consulter et modifier\nson panier" as UC5
+  usecase "Valider la commande" as UC6
+  usecase "Choisir un créneau\nde retrait" as UC7
+  usecase "Saisir son prénom\net son téléphone" as UC8
+  usecase "Recevoir le numéro\net le code de retrait" as UC9
+  usecase "Suivre l'état\nde la commande" as UC10
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Client --> UC10
+
+UC6 .> UC7 : <<include>>
+UC6 .> UC8 : <<include>>
+UC6 .> UC9 : <<include>>
+UC2 .> UC1 : <<extend>>
+@enduml

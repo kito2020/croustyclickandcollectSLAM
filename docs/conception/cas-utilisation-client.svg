@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Diagramme des cas d’utilisation du client</title>
+  <desc id="description">Le client consulte et choisit un restaurant, consulte la carte, compose et modifie son panier, valide une commande et peut suivre son état.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#526174"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .boundary { fill: #fff; stroke: #34445b; stroke-width: 2; }
+      .oval { fill: #f7f9fc; stroke: #3564a8; stroke-width: 2; }
+      .association { fill: none; stroke: #526174; stroke-width: 1.6; }
+      .relation { fill: none; stroke: #68778b; stroke-width: 1.8; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .label { font-size: 15px; fill: #46556a; }
+    </style>
+  </defs>
+
+  <rect x="30" y="30" width="1140" height="700" rx="8" class="boundary"/>
+  <text x="600" y="68" text-anchor="middle" font-size="23" font-weight="700">Crousty Click &amp; Collect</text>
+
+  <!-- Acteur placé à l’intérieur de la limite du système pour une lecture plus claire. -->
+  <circle cx="145" cy="365" r="22" fill="none" stroke="#172033" stroke-width="3"/>
+  <path d="M145 387 L145 450 M115 411 L175 411 M145 450 L120 485 M145 450 L170 485" fill="none" stroke="#172033" stroke-width="3" stroke-linecap="round"/>
+  <text x="145" y="514" text-anchor="middle" font-size="20" font-weight="600">Client</text>
+
+  <!-- Associations client : les lignes restent dans la zone dédiée à gauche. -->
+  <path d="M170 411 L320 145 M170 411 L320 235 M170 411 L320 325 M170 411 L320 415 M170 411 L320 505 M170 411 L320 595 M170 411 L320 675" class="association"/>
+
+  <!-- Cas d’utilisation principaux -->
+  <ellipse cx="465" cy="145" rx="145" ry="34" class="oval"/>
+  <text x="465" y="151" text-anchor="middle" font-size="17">Consulter les restaurants</text>
+
+  <ellipse cx="465" cy="235" rx="145" ry="34" class="oval"/>
+  <text x="465" y="241" text-anchor="middle" font-size="17">Choisir un restaurant</text>
+
+  <ellipse cx="465" cy="325" rx="145" ry="34" class="oval"/>
+  <text x="465" y="331" text-anchor="middle" font-size="17">Consulter la carte</text>
+
+  <ellipse cx="465" cy="415" rx="145" ry="34" class="oval"/>
+  <text x="465" y="421" text-anchor="middle" font-size="17">Composer son panier</text>
+
+  <ellipse cx="465" cy="505" rx="155" ry="36" class="oval"/>
+  <text x="465" y="500" text-anchor="middle" font-size="16">
+    <tspan x="465" dy="0">Consulter et modifier</tspan>
+    <tspan x="465" dy="19">son panier</tspan>
+  </text>
+
+  <ellipse cx="465" cy="595" rx="145" ry="34" class="oval"/>
+  <text x="465" y="601" text-anchor="middle" font-size="17">Valider la commande</text>
+
+  <ellipse cx="465" cy="675" rx="145" ry="34" class="oval"/>
+  <text x="465" y="670" text-anchor="middle" font-size="16">
+    <tspan x="465" dy="0">Suivre l’état</tspan>
+    <tspan x="465" dy="19">de la commande</tspan>
+  </text>
+
+  <!-- Cas inclus, regroupés à droite pour garder les flèches lisibles. -->
+  <ellipse cx="920" cy="260" rx="165" ry="38" class="oval"/>
+  <text x="920" y="255" text-anchor="middle" font-size="16">
+    <tspan x="920" dy="0">Choisir un créneau</tspan>
+    <tspan x="920" dy="19">de retrait</tspan>
+  </text>
+
+  <ellipse cx="920" cy="390" rx="165" ry="38" class="oval"/>
+  <text x="920" y="385" text-anchor="middle" font-size="16">
+    <tspan x="920" dy="0">Saisir son prénom</tspan>
+    <tspan x="920" dy="19">et son téléphone</tspan>
+  </text>
+
+  <ellipse cx="920" cy="520" rx="170" ry="40" class="oval"/>
+  <text x="920" y="515" text-anchor="middle" font-size="16">
+    <tspan x="920" dy="0">Recevoir le numéro et</tspan>
+    <tspan x="920" dy="19">le code de retrait</tspan>
+  </text>
+
+  <!-- Les trois relations partent de Valider la commande vers la colonne dédiée. -->
+  <path d="M610 595 C690 595 700 260 750 260" class="relation"/>
+  <text x="690" y="430" class="label" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <path d="M610 595 C680 595 690 390 750 390" class="relation"/>
+  <text x="690" y="500" class="label" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <path d="M610 595 L750 520" class="relation"/>
+  <text x="680" y="565" class="label" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Choisir un restaurant prolonge la consultation de la liste. -->
+  <path d="M465 201 L465 179" class="relation"/>
+  <text x="545" y="194" class="label">&lt;&lt;extend&gt;&gt;</text>
+</svg>
