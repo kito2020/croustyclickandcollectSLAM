@@ -52,6 +52,10 @@
                         Tous les jours de @(restaurant.HeureOuverture.ToString("hh\\:mm"))
                         à @(restaurant.HeureFermeture.ToString("hh\\:mm"))
                     </p>
+                    <form asp-controller="Panier" asp-action="ChoisirRestaurant" method="post" class="mt-3">
+                        <input type="hidden" name="restaurantId" value="@restaurant.Id" />
+                        <button type="submit" class="btn btn-dark">Choisir ce restaurant</button>
+                    </form>
                 </div>
             </div>
         </div>
