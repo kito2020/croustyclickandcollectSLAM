@@ -22,6 +22,21 @@ public static class CreneauService
         //   Indice   : partez de maintenant.Date + ouverture, puis avancez de 15 minutes
         //              avec une boucle while et AddMinutes(...). Les tests de
         //              CreneauServiceTests.cs donnent des exemples précis.
-        return new List<DateTime>();
+        var creneaux = new List<DateTime>();
+        var debutOuverture = maintenant.Date + ouverture;
+        var limitePreparation = maintenant.AddMinutes(DelaiPreparationMinutes);
+        var finFermeture = maintenant.Date + fermeture;
+
+        for (var debut = debutOuverture;
+             debut.AddMinutes(DureeCreneauMinutes) <= finFermeture;
+             debut = debut.AddMinutes(DureeCreneauMinutes))
+        {
+            if (debut >= limitePreparation)
+            {
+                creneaux.Add(debut);
+            }
+        }
+
+        return creneaux;
     }
 }
