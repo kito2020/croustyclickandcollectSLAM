@@ -43,7 +43,7 @@ public class ProduitRepository
         //   Indice   : même principe que GetSauces() juste au-dessus. Les noms des
         //              colonnes de la table « produit » sont dans sql/01-schema.sql.
         using var connexion = _bdd.CreerConnexion();
-        string sql = "Select id, libelle, prix from produit where actif = 1 order by categorie, libelle";
+        string sql = "SELECT id, libelle, description, categorie, prix, allergenes, actif FROM produit WHERE actif = 1 ORDER BY categorie, libelle";
         return connexion.Query<Produit>(sql).ToList();
     }
 
