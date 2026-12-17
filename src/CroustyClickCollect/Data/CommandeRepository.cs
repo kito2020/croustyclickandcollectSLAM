@@ -20,15 +20,34 @@ public class CommandeRepository
     /// </summary>
     public int Enregistrer(Commande commande, List<LignePanier> lignes)
     {
-        // TODO S4-04 (sprint 4) : enregistrer la commande et ses lignes dans la base.
-        //   Consigne : 1) ajouter la commande dans la table « commande » et récupérer
-        //                 son numéro ; 2) ajouter chaque ligne dans « ligne_commande »
-        //                 avec ce numéro ; 3) renvoyer le numéro.
-        //   Indice   : requêtes INSERT paramétrées (@RestaurantId, @Etat…). Écrivez
-        //              « INSERT … ; SELECT LAST_INSERT_ID(); » dans la MÊME requête et lisez
-        //              le numéro créé avec ExecuteScalar<int>(sql, commande). Pour les lignes :
-        //              une boucle foreach et connexion.Execute(sql, new { ... }).
-        return 0;
+       using var connexion = _bdd.CreerConnexion();
+
+       string sqlCommande = @"INSERT INTO commande
+                           (restaurant_id, date_creation, creneau_retrait, etat,
+                            code_retrait, prenom_client, telephone_client, total)
+                       VALUES
+                           (@RestaurantId, @DateCreation, @CreneauRetrait, @Etat,
+                            @CodeRetrait, @PrenomClient, @TelephoneClient, @Total);
+                       SELECT LAST_INSERT_ID();";
+              int numero = connexion.ExecuteScalar<int>(sqlCommande, commande);
+
+          string sqlLigne = @"INSERT INTO ligne_commande
+                        (commande_id, produit_id, sauce_id, quantite, prix_unitaire)
+                    VALUES
+                        (@commandeId, @produitId, @sauceId, @quantite, @prixUnitaire)";
+               foreach (LignePanier ligne in lignes)
+{
+    connexion.Execute(sqlLigne, new
+    {
+        commandeId = numero,
+        produitId = ligne.ProduitId,
+        sauceId = ligne.SauceId,
+        quantite = ligne.Quantite,
+        prixUnitaire = ligne.PrixUnitaire
+    });
+}
+
+return numero;
     }
 
     // EXEMPLE COMPLET : lire une commande à partir de son numéro.
