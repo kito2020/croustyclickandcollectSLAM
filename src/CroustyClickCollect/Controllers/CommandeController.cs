@@ -52,13 +52,19 @@ public class CommandeController : Controller
             return RedirectToAction("Index", "Panier");
         }
 
-        // TODO S4-05 (sprint 4) : vérifier ce que le formulaire a envoyé (SEC4).
-        //   Consigne : si le prénom ou le téléphone est vide, ou si le créneau ne fait pas
-        //              partie des créneaux disponibles, mettre un message dans ViewBag.Erreur
-        //              et réafficher le formulaire au lieu d'enregistrer la commande.
-        //   Indice   : string.IsNullOrWhiteSpace(...) ; la liste des créneaux se calcule
-        //              comme dans AfficherFormulaire(), et .Contains(creneau) dit si le
-        //              créneau en fait partie. Pour réafficher : return AfficherFormulaire(...);
+        List<DateTime> creneaux = CreneauService.CreneauxDisponibles(DateTime.Now,
+                                                              restaurant.HeureOuverture,
+                                                              restaurant.HeureFermeture);
+if (string.IsNullOrWhiteSpace(prenom) || string.IsNullOrWhiteSpace(telephone))
+{
+    ViewBag.Erreur = "Merci d'indiquer votre prénom et votre téléphone.";
+    return AfficherFormulaire(panier, restaurant);
+}
+if (!creneaux.Contains(creneau))
+{
+    ViewBag.Erreur = "Ce créneau n'est pas disponible. Choisissez-en un autre.";
+    return AfficherFormulaire(panier, restaurant);
+}
 
         Commande commande = _service.Valider(panier, restaurant.Id, creneau, prenom, telephone);
         if (commande == null)
